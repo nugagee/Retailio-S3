@@ -142,9 +142,7 @@ sales_summary
 
 Aggregates product sales and revenue metrics.
 
-top_products
 
-Ranks products by revenue performance.
 
 
 ```sql
@@ -156,6 +154,20 @@ SELECT
 FROM sales
 GROUP BY product_id;
 
+```
+
+top_products
+
+Ranks products by revenue performance.
+
+```sql
+CREATE VIEW top_products AS
+SELECT
+product_id,
+SUM(price * quantity) AS revenue
+FROM sales
+GROUP BY product_id
+ORDER BY revenue DESC
 ```
 
 These views provide a semantic layer for analytics and reporting.
