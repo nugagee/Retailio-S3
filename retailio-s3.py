@@ -22,9 +22,9 @@ session = boto3.Session(
 )
 
 datasets = {
-    "sales": "data/sales.csv",
-    "products": "data/products.csv",
-    "customers": "data/customers.csv"
+    "sales": "data/sale_V2.csv",
+    "products": "data/product_V2.csv",
+    "customers": "data/customer_V2.csv"
 }
 
 for name, path in datasets.items():
@@ -32,7 +32,7 @@ for name, path in datasets.items():
         df = pd.read_csv(path, encoding='latin1')
         wr.s3.to_parquet(
             df=df,
-            path=f"s3://{bucket}/raw/{name}.parquet",
+            path=f"s3://{bucket}/raw/{name}",
             boto3_session=session,
             index=False,
             mode='overwrite',
